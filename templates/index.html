@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SK — Talk Smart, Think Easy</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="chat-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <!-- SVG logo: SK inside ring -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#7a66ff"/>
+              <stop offset="100%" stop-color="#2ad1ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="url(#g1)" stroke-width="6"/>
+          <text x="50%" y="54%" text-anchor="middle" font-size="34" font-family="Poppins, sans-serif" fill="#eaffd0" font-weight="700">SK</text>
+        </svg>
+        <div>
+          <h6>SK</h6>
+          <p>talk smart, think easy</p>
+        </div>
+      </div>
+
+      <button id="new-chat" class="btn-neon btn-action">+ New Chat</button>
+      <button id="clear-chat" class="btn-neon clear-btn">Clear Chat</button>
+
+      <div style="margin-top:22px;color:rgba(255,255,255,0.6);font-size:13px">
+        <p><strong>Tone:</strong> Friendly & Professional</p>
+        <p style="margin-top:8px">Design: futuristic · soft gradients · neon accents</p>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <div class="messages" id="messages"></div>
+
+      <div class="input-bar">
+        <textarea id="message-input" placeholder="Ask me anything..." rows="1"></textarea>
+        <button id="send" class="send-btn neon">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const inputEl = document.getElementById('message-input');
+    const sendBtn = document.getElementById('send');
+    const clearBtn = document.getElementById('clear-chat');
+    const newChatBtn = document.getElementById('new-chat');
+
+    function appendMessage(text, cls) {
+      const el = document.createElement('div');
+      el.className = 'msg ' + cls;
+      el.innerText = text;
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showTyping() {
+      const el = document.createElement('div');
+      el.className = 'msg assistant';
+      el.id = 'typing';
+      el.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function removeTyping() {
+      const t = document.getElementById('typing');
+      if (t) t.remove();
+    }
+
+    async function sendMessage() {
+      const msg = inputEl.value.trim();
+      if (!msg) {
+        return;
+      }
+
+      appendMessage(msg, 'user');
+      inputEl.value = '';
+      showTyping();
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+
+        if (!res.ok) throw new Error('Network error');
+
+        const json = await res.json();
+        removeTyping();
+
+        if (json && json.reply) {
+          appendMessage(json.reply, 'assistant');
+        } else {
+          appendMessage('Sorry — no reply received.', 'assistant');
+        }
+      } catch (err) {
+        removeTyping();
+        appendMessage('Network error. Unable to reach backend.', 'assistant');
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      messagesEl.innerHTML = '';
+      inputEl.value = '';
+    });
+
+    newChatBtn.addEventListener('click', () => {
+      messagesEl.innerHTML = '';
+      appendMessage("Hello! I'm SK — how can I help you today?", 'assistant');
+    });
+
+    // Initial greeting
+    appendMessage("Hello! I'm SK — ready to chat. Ask me anything.", 'assistant');
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

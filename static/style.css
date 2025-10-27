@@ -1,0 +1,132 @@
+/* Simple, clean CSS for SK Chatbot */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg-color: #101629;
+  --accent-color: #7c4dff;
+  --neon-color: #a8ff5f;
+  --text-color: #ffffff;
+  --user-msg: #1e2749;
+  --bot-msg: #232d52;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.chat-shell {
+  width: 90%;
+  max-width: 900px;
+  height: 85vh;
+  background: #141b33;
+  border-radius: 16px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar {
+  width: 250px;
+  background: #1a2140;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo svg {
+  width: 60px;
+  height: 60px;
+}
+
+.logo h1 {
+  font-size: 18px;
+  margin-top: 8px;
+  color: var(--text-color);
+}
+
+.logo p {
+  font-size: 12px;
+  color: #b0b0b0;
+}
+
+.btn {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--neon-color);
+  color: #000;
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  justify-content: space-between;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.msg {
+  padding: 10px 14px;
+  border-radius: 10px;
+  max-width: 70%;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.msg.user {
+  background: var(--user-msg);
+  align-self: flex-end;
+}
+
+.msg.assistant {
+  background: var(--bot-msg);
+  align-self: flex-start;
+}
+
+/* Input bar */
+.input-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid #2a3358;
+  padding-top: 10px;
+}
+
+textarea {
+  flex: 1;
+}
